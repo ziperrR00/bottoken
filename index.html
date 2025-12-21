@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IQC iPhone Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Latar belakang partikel -->
+  <div class="particles-container" id="particles"></div>
+  
+  <!-- Overlay gradient -->
+  <div class="gradient-overlay"></div>
+
+  <main class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-mobile-alt"></i>
+        <h1>IQC iPhone Generator</h1>
+      </div>
+      <p class="subtitle">Create beautiful iPhone message screenshots instantly</p>
+    </header>
+
+    <!-- Form Input -->
+    <section class="form-section">
+      <div class="form-card">
+        <h2><i class="fas fa-cogs"></i> Configuration</h2>
+        
+        <div class="form-group">
+          <label for="time">
+            <i class="far fa-clock"></i> Time
+          </label>
+          <input type="text" id="time" placeholder="18:00" value="18:00">
+        </div>
+
+        <div class="form-group">
+          <label for="battery">
+            <i class="fas fa-battery-three-quarters"></i> Battery (%)
+          </label>
+          <input type="number" id="battery" placeholder="65" min="1" max="100" value="65">
+          <div class="battery-slider">
+            <input type="range" id="batterySlider" min="1" max="100" value="65">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="carrier">
+            <i class="fas fa-wifi"></i> Carrier
+          </label>
+          <input type="text" id="carrier" placeholder="Indosat" value="Indosat">
+        </div>
+
+        <div class="form-group">
+          <label for="message">
+            <i class="far fa-comment-dots"></i> Message
+          </label>
+          <textarea id="message" placeholder="Type your message here...">Zifer Ni Dek 🔥</textarea>
+          <div class="char-count">Characters: <span id="charCount">0</span></div>
+        </div>
+
+        <button class="generate-btn" id="generateBtn">
+          <i class="fas fa-magic"></i> Generate Screenshot
+        </button>
+
+        <div class="telegram-contact">
+          <a href="http://t.me/ziferoffc" target="_blank" class="telegram-btn">
+            <i class="fab fa-telegram"></i>
+            Contact on Telegram
+            <i class="fas fa-external-link-alt"></i>
+          </a>
+          <p class="telegram-note">For custom requests & support</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result Section -->
+    <section class="result-section" id="resultSection">
+      <div class="result-card">
+        <h2><i class="fas fa-image"></i> Generated Result</h2>
+        
+        <div class="result-placeholder" id="resultPlaceholder">
+          <i class="fas fa-iphone"></i>
+          <p>Your generated screenshot will appear here</p>
+        </div>
+        
+        <div class="result-image" id="resultImageContainer">
+          <img id="resultImg" alt="Generated iPhone Screenshot" />
+          <div class="image-overlay">
+            <button class="overlay-btn" id="downloadBtn">
+              <i class="fas fa-download"></i> Download Image
+            </button>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="action-btn" id="copyBtn">
+            <i class="far fa-copy"></i> Copy Link
+          </button>
+          <button class="action-btn" id="shareBtn">
+            <i class="fas fa-share-alt"></i> Share
+          </button>
+          <button class="action-btn" id="newBtn">
+            <i class="fas fa-redo"></i> New Generation
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Created with <i class="fas fa-heart"></i> by zifer • IQC iPhone Generator v2.0</p>
+      <p class="footer-note">All generated images are stored temporarily and automatically deleted</p>
+    </footer>
+  </main>
+
+  <!-- Loading Modal -->
+  <div class="loading-modal" id="loadingModal">
+    <div class="loading-content">
+      <div class="spinner"></div>
+      <p>Generating your iPhone screenshot...</p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="zifer.js"></script>
+</body>
+</html>
